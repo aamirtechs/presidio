@@ -172,6 +172,12 @@ For more information, refer to the [adding new recognizers documentation](analyz
 | TR_NATIONAL_ID    | The Turkish National Identification Number (TCKN) is a unique 11-digit number issued to all Turkish citizens. | Pattern match, context and checksum. |
 | TR_LICENSE_PLATE  | Turkish vehicle license plate (plaka): 2-digit province code (01–81), 1–3 letters (A–Z, excluding Q, W, X), and 2–4 digits. Standard civilian format only. Legal basis: KTK Madde 23. | Pattern match, context and province code validation. |
 
+### Bosnia and Herzegovina
+
+| FieldType  | Description                                                                                             | Detection Method                         |
+|------------|---------------------------------------------------------------------------------------------------------|------------------------------------------|
+| BA_JMBG | The Bosnia and Herzegovina unique master citizen number (JMBG, Jedinstveni maticni broj gradana, locally JMB): 13 digits (e.g., 2003988105003). The first seven digits encode the date of birth (DDMMYYY, with YYY below 800 meaning the 2000s and 800 or above meaning the 1800s), the next two digits are the region of birth (10 to 19 Bosnia and Herzegovina, 01 foreigners in Bosnia and Herzegovina), the next three digits are a gender and serial number (000 to 499 men, 500 to 999 women), and the last digit is a check digit from the weighted mod 11 check. | Pattern match, context, date, region and checksum. |
+
 ### Philippines
 
 | FieldType  | Description                                                                                             | Detection Method                         |
