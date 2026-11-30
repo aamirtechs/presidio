@@ -172,6 +172,12 @@ For more information, refer to the [adding new recognizers documentation](analyz
 | TR_NATIONAL_ID    | The Turkish National Identification Number (TCKN) is a unique 11-digit number issued to all Turkish citizens. | Pattern match, context and checksum. |
 | TR_LICENSE_PLATE  | Turkish vehicle license plate (plaka): 2-digit province code (01–81), 1–3 letters (A–Z, excluding Q, W, X), and 2–4 digits. Standard civilian format only. Legal basis: KTK Madde 23. | Pattern match, context and province code validation. |
 
+### China
+
+| FieldType  | Description                                                                                             | Detection Method                         |
+|------------|---------------------------------------------------------------------------------------------------------|------------------------------------------|
+| CN_RESIDENT_ID | The China Resident Identity Card number (居民身份证, citizen identity number, GB 11643-1999): 18 characters (e.g., 11010519491231002X). The first six digits are the address code, the next eight digits are the birth date (YYYYMMDD), the next three digits are a sequence code (odd male, even female, 000 not issued), and the last character is a check code (0-9 or X) from the ISO 7064 MOD 11-2 weighted check. The 2023 foreigner permanent residence ID form, which starts with 9, is also covered. | Pattern match, context, date, province and checksum. |
+
 ### Philippines
 
 | FieldType  | Description                                                                                             | Detection Method                         |
