@@ -172,6 +172,12 @@ For more information, refer to the [adding new recognizers documentation](analyz
 | TR_NATIONAL_ID    | The Turkish National Identification Number (TCKN) is a unique 11-digit number issued to all Turkish citizens. | Pattern match, context and checksum. |
 | TR_LICENSE_PLATE  | Turkish vehicle license plate (plaka): 2-digit province code (01–81), 1–3 letters (A–Z, excluding Q, W, X), and 2–4 digits. Standard civilian format only. Legal basis: KTK Madde 23. | Pattern match, context and province code validation. |
 
+### Belgium
+
+| FieldType  | Description                                                                                             | Detection Method                         |
+|------------|---------------------------------------------------------------------------------------------------------|------------------------------------------|
+| BE_NATIONAL_ID | The Belgium National Register Number (rijksregisternummer, numéro de registre national): 11 digits (e.g., 85073003328). The first six digits are the date of birth (YYMMDD), the next three digits are a sequence number (odd male, even female, 000 not issued), and the last two digits are a check number from the mod 97 check. BIS numbers add 20 or 40 to the month field, and unknown parts of the date are written 00. | Pattern match, context, date and checksum. |
+
 ### Philippines
 
 | FieldType  | Description                                                                                             | Detection Method                         |

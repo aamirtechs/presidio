@@ -206,6 +206,12 @@ recognizers:
     type: predefined
     enabled: false
 
+  - name: BeNationalIdRecognizer
+    supported_languages:
+    - nl
+    type: predefined
+    enabled: false
+
   - name: e2eollama
     supported_languages:
       - en

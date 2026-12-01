@@ -647,3 +647,10 @@ recognizers:
     type: predefined
     enabled: false
     country_code: ca
+
+  - name: BeNationalIdRecognizer
+    supported_languages:
+    - nl
+    type: predefined
+    enabled: false
+    country_code: be
