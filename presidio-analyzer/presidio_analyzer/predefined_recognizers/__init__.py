@@ -52,6 +52,9 @@ from .country_specific.india.in_pan_recognizer import InPanRecognizer
 from .country_specific.india.in_passport_recognizer import InPassportRecognizer
 from .country_specific.india.in_voter_recognizer import InVoterRecognizer
 
+# Ireland recognizers
+from .country_specific.ireland.ie_ppsn_recognizer import IePpsnRecognizer
+
 # Italy recognizers
 from .country_specific.italy.it_driver_license_recognizer import (
     ItDriverLicenseRecognizer,
@@ -313,6 +316,7 @@ __all__ = [
     "NgNinRecognizer",
     "NgVehicleRegistrationRecognizer",
     "PhPassportRecognizer",
+    "IePpsnRecognizer",
     "MedicalNERRecognizer",
     # Germany recognizers
     "DeTaxIdRecognizer",
