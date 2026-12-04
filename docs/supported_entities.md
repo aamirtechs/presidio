@@ -192,6 +192,12 @@ For more information, refer to the [adding new recognizers documentation](analyz
 | DE_HANDELSREGISTER | German Handelsregisternummer: commercial register number with HRA (sole traders / partnerships) or HRB (corporations) prefix followed by 1–6 digits. HRA entries directly identify natural persons (sole traders). Legal basis: §§ 9, 14 HGB, HRV. | Pattern match and context |
 | DE_PLZ | German Postleitzahl (postal code): 5-digit code in the range 01001–99998. Constitutes personal data in combination with other address fields (DSGVO Art. 4 Nr. 1). **High false-positive risk** – only reliable with address-context words present; base confidence is 0.05. Legal basis: DSGVO Art. 4 Nr. 1. | Pattern match and context (context required for actionable results) |
 
+### Switzerland
+
+|Entity Type|Description|Detection Method|
+|--- |--- |--- |
+|CH_AHV|The Swiss AHV number (AHV-Nummer, numero AVS, OASI number): 13 digits starting with the fixed prefix 756, displayed dotted as 756.XXXX.XXXX.XX (e.g., 756.1234.5678.97), with a final check digit from the EAN-13 mod 10 rule (weights 1 and 3 alternating from the left). Swiss product barcodes beginning 756 pass the same check by construction, so the recognizer ships disabled by default and relies on context words.|Pattern match, context and checksum.|
+
 ### Medical / Clinical
 
 Detected using the `MedicalNERRecognizer` (requires the `transformers` extra). Uses the [blaze999/Medical-NER](https://huggingface.co/blaze999/Medical-NER) model by default.

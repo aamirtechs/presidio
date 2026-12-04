@@ -129,6 +129,9 @@ from .country_specific.sweden.se_organisationsnummer_recognizer import (
 )
 from .country_specific.sweden.se_personnummer_recognizer import SePersonnummerRecognizer
 
+# Switzerland recognizers
+from .country_specific.switzerland.ch_ahv_recognizer import ChAhvRecognizer
+
 # Thai recognizers
 from .country_specific.thai.th_tnin_recognizer import ThTninRecognizer
 
@@ -313,6 +316,7 @@ __all__ = [
     "NgNinRecognizer",
     "NgVehicleRegistrationRecognizer",
     "PhPassportRecognizer",
+    "ChAhvRecognizer",
     "MedicalNERRecognizer",
     # Germany recognizers
     "DeTaxIdRecognizer",
