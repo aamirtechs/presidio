@@ -192,6 +192,12 @@ For more information, refer to the [adding new recognizers documentation](analyz
 | DE_HANDELSREGISTER | German Handelsregisternummer: commercial register number with HRA (sole traders / partnerships) or HRB (corporations) prefix followed by 1–6 digits. HRA entries directly identify natural persons (sole traders). Legal basis: §§ 9, 14 HGB, HRV. | Pattern match and context |
 | DE_PLZ | German Postleitzahl (postal code): 5-digit code in the range 01001–99998. Constitutes personal data in combination with other address fields (DSGVO Art. 4 Nr. 1). **High false-positive risk** – only reliable with address-context words present; base confidence is 0.05. Legal basis: DSGVO Art. 4 Nr. 1. | Pattern match and context (context required for actionable results) |
 
+### Azerbaijan
+
+|Entity Type|Description|Detection Method|
+|--- |--- |--- |
+|AZ_VOEN|The Azerbaijan VÖEN (vergi ödəyicisinin eyniləşdirmə nömrəsi, taxpayer identification number): 10 digits with no separators, where the 9th digit is a check digit from a weighted sum mod 11 rule (weights 4, 1, 8, 6, 2, 7, 5, 3 over the first 8 digits) and the 10th digit is the legal status (1 for legal persons, 2 for natural persons). Full validation passes about 1 time in 54 random 10 digit tokens, so the recognizer ships disabled by default and relies on context words. The OECD sheet's own example numbers fail the check because they are illustrations, not issued numbers.|Pattern match, context and checksum.|
+
 ### Medical / Clinical
 
 Detected using the `MedicalNERRecognizer` (requires the `transformers` extra). Uses the [blaze999/Medical-NER](https://huggingface.co/blaze999/Medical-NER) model by default.
