@@ -192,6 +192,12 @@ For more information, refer to the [adding new recognizers documentation](analyz
 | DE_HANDELSREGISTER | German Handelsregisternummer: commercial register number with HRA (sole traders / partnerships) or HRB (corporations) prefix followed by 1–6 digits. HRA entries directly identify natural persons (sole traders). Legal basis: §§ 9, 14 HGB, HRV. | Pattern match and context |
 | DE_PLZ | German Postleitzahl (postal code): 5-digit code in the range 01001–99998. Constitutes personal data in combination with other address fields (DSGVO Art. 4 Nr. 1). **High false-positive risk** – only reliable with address-context words present; base confidence is 0.05. Legal basis: DSGVO Art. 4 Nr. 1. | Pattern match and context (context required for actionable results) |
 
+### Moldova
+
+|Entity Type|Description|Detection Method|
+|--- |--- |--- |
+|MD_IDNO|The Moldova IDNO (numărul de identificare de stat, state identification number of a legal unit, also the fiscal code): 13 digits starting with 1, where digits 2 to 4 are the last three digits of the grant year (accepted range 000 to 026 and 992 to 999), digits 5 to 7 are the registering office code, digits 8 to 12 are the sequence number, and the 13th digit is a check digit from a weighted sum mod 10 rule (weights 7, 3, 1 repeating over the first 12 digits). The personal IDNP has the same shape but starts with 2 and is not matched. Full validation passes about 1 time in 305 random 13 digit tokens starting with 1, so the recognizer ships disabled by default and relies on context words.|Pattern match, context and checksum.|
+
 ### Medical / Clinical
 
 Detected using the `MedicalNERRecognizer` (requires the `transformers` extra). Uses the [blaze999/Medical-NER](https://huggingface.co/blaze999/Medical-NER) model by default.
