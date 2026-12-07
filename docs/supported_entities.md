@@ -192,6 +192,12 @@ For more information, refer to the [adding new recognizers documentation](analyz
 | DE_HANDELSREGISTER | German Handelsregisternummer: commercial register number with HRA (sole traders / partnerships) or HRB (corporations) prefix followed by 1–6 digits. HRA entries directly identify natural persons (sole traders). Legal basis: §§ 9, 14 HGB, HRV. | Pattern match and context |
 | DE_PLZ | German Postleitzahl (postal code): 5-digit code in the range 01001–99998. Constitutes personal data in combination with other address fields (DSGVO Art. 4 Nr. 1). **High false-positive risk** – only reliable with address-context words present; base confidence is 0.05. Legal basis: DSGVO Art. 4 Nr. 1. | Pattern match and context (context required for actionable results) |
 
+### Albania
+
+|Entity Type|Description|Detection Method|
+|--- |--- |--- |
+|AL_NID|The Albania personal identity number (Numri i Identitetit, also NISH): 10 characters with no separators, where the first character is the decade of birth (A for the 1900s through M for the 2020s), the second is the year within the decade, characters 3 to 4 are the month of birth and sex (01 to 12 male, 51 to 62 female), characters 5 to 6 are the day of birth as a real calendar date including leap years, characters 7 to 9 are the sequence number, and the 10th character is a check letter from a mod-23 rule (CHECKSUM_CHAR "WABCDEFGHIJKLMNOPQRSTUV", first character value plus each later digit times its 0-based index, sum mod 23). Legal basis: Law 8951/2002, Article 2. The business NIPT shares the shape and checksum but encodes a district code in the month field, so it is not matched. Full validation passes about 1 time in 376 random tokens in the pattern space, so the recognizer ships disabled by default and relies on context words.|Pattern match, context and checksum.|
+
 ### Medical / Clinical
 
 Detected using the `MedicalNERRecognizer` (requires the `transformers` extra). Uses the [blaze999/Medical-NER](https://huggingface.co/blaze999/Medical-NER) model by default.

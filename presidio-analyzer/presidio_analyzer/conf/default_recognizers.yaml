@@ -188,6 +188,13 @@ recognizers:
     enabled: false
     country_code: sg
 
+  - name: AlNidRecognizer
+    supported_languages: 
+    - en
+    type: predefined
+    enabled: false
+    country_code: al
+
   - name: AuAbnRecognizer
     supported_languages: 
     - en
